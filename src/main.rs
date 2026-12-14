@@ -1,5 +1,4 @@
 mod graph;
-#[cfg(unix)]
 mod platform;
 
 use std::error::Error;
@@ -9,7 +8,6 @@ use std::process::ExitCode;
 const USAGE: &str = "Usage: hpath [--help | --version]";
 
 fn main() -> ExitCode {
-    #[cfg(unix)]
     if let Err(error) = platform::init() {
         return diagnostic(&format!("setting SIGPIPE disposition: {error}"));
     }

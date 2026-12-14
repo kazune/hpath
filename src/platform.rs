@@ -9,3 +9,8 @@ pub fn init() -> io::Result<()> {
     }
     Ok(())
 }
+
+#[cfg(not(unix))]
+pub fn init() -> io::Result<()> {
+    Ok(())
+}
